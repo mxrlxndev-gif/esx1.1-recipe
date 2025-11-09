@@ -1,0 +1,92 @@
+name: ESX 1.1 Base
+author: ChatGPT
+version: 1.1
+description: >
+  A classic ESX 1.1 base server setup for txAdmin, including core resources,
+  MySQL, and default jobs.
+
+tasks:
+  - action: download_github
+    src: https://github.com/ESX-Org/es_extended
+    ref: v1-final
+    dest: resources/[esx]/es_extended
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_menu_default
+    dest: resources/[esx]/esx_menu_default
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_menu_list
+    dest: resources/[esx]/esx_menu_list
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_menu_dialog
+    dest: resources/[esx]/esx_menu_dialog
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_identity
+    dest: resources/[esx]/esx_identity
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_skin
+    dest: resources/[esx]/esx_skin
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_policejob
+    dest: resources/[esx]/esx_policejob
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_ambulancejob
+    dest: resources/[esx]/esx_ambulancejob
+
+  - action: download_github
+    src: https://github.com/ESX-Org/esx_mechanicjob
+    dest: resources/[esx]/esx_mechanicjob
+
+  - action: download_github
+    src: https://github.com/brouznouf/fivem-mysql-async
+    dest: resources/[system]/mysql-async
+
+  - action: ensure_dir
+    path: resources/[local]
+
+  - action: write_file
+    path: server.cfg
+    data: |
+      # ESX 1.1 txAdmin Base Server
+      ensure mapmanager
+      ensure chat
+      ensure spawnmanager
+      ensure sessionmanager
+      ensure fivem
+      ensure hardcap
+      ensure rconlog
+      ensure baseevents
+
+      ensure mysql-async
+      ensure es_extended
+      ensure esx_menu_default
+      ensure esx_menu_list
+      ensure esx_menu_dialog
+      ensure esx_identity
+      ensure esx_skin
+      ensure esx_policejob
+      ensure esx_ambulancejob
+      ensure esx_mechanicjob
+
+      set es_enableCustomData 1
+      set mysql_connection_string "server=127.0.0.1;database=es_extended;userid=root;password=;"
+      sv_licenseKey "PASTE_YOUR_KEY_HERE"
+      sv_hostname "ESX 1.1 Base Server"
+      load_server_icon myLogo.png
+      sv_maxclients 32
+      sets locale "en"
+      sets tags "esx,roleplay,fivem"
+      sv_endpointprivacy true
+      sv_scriptHookAllowed 0
+      set sv_enforceGameBuild 2802
+
+      add_ace resource.es_extended command.add_ace allow
+      add_ace resource.es_extended command.add_principal allow
+
+      restart sessionmanager
